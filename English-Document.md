@@ -1,0 +1,129 @@
+# TWTree props
+
+Property | Type | Default | Description | Remark
+---|---|---|---|---
+tree | Array | [] | an array of nestable nodes which forms the tree |
+defaultAttrs | Object | {} | default attributes of all nodes |
+checkboxLinkage| Boolean | true | affect its parent and child nodes when user check/uncheck a node's checkbox | 
+maxSelectCount | Number | 1 | max count of nodes that can be selected |
+fnLoadData | Function | null | a callback function for loading data | detail
+fnIsDroppable | Function | null |  |
+fnBeforeDrag | Function | null | returning false will cancel the action |
+fnBeforeCheck | Function | null | returning false will cancel the action |
+fnBeforeUncheck | Function | null | returning false will cancel the action  |
+fnBeforeSelect | Function | null | returning false will cancel the action |
+fnBeforeExpand | Function | null | returning false will cancel the action |
+fnBeforeCollpase | Function | null | returning false will cancel the action |
+fnBeforeContextMenu | Function | null | returning false will cancel the action |
+fnMatch | Function | null |  |
+
+# TWTree events
+
+Event | Description | Remark
+---|---|---
+rename (node, node.title, title) | emitted when a node's title is changed |
+edit (node) | emitted when a node's title is changed into edit mode |
+quitEdit (node) | emmited when a node's title quits edit mode |
+focus (node, event) | emitted when focus is given to an input box |
+blur (node, event) | emitted when an input box lose its focus |
+input (node, event) | emitted when an input box is inputted |
+keydown (node, event) | emitted when the user is pressing a key in an input box |
+keyup (node, event) | emitted when the user releases a key in an input box |
+keypress (node, event) | emitted when the user presses a key in an input box |
+deselect (node) | emitted when a node is deselected |
+select (node) | emitted when a node is selected |
+create (node) | emitted when a node is added |
+remove (node) | emitted when a node is removed |
+move (node, fromParent, fromPos, toParent, toPos) | emitted when the user moves a node to another place|
+checkboxStateChange (node, oldState, state) | emitted when a node's checkbox state is changed |
+check (node) | emitted when the user check a node's checkbox |
+uncheck (node) | emitted when the user uncheck a node's checkbox |
+dragStart (dragAndDrop) | emitted when the user starts dragging a node|
+dragOver (dragAndDrop) | emmited when a node is being dragged over a node |
+dragEnter (dragAndDrop) | emmited when a dragged node enters a node  |
+dragLeave (dragAndDrop) | emmited when a dragged node leaves a node |
+dragEnd (dragAndDrop) | emmited when a drag operation ends |
+
+# 方法
+
+方法 | 说明 | 备注
+---|---|---
+traverse(fnDoSomething) | traverse all nodes |
+getNode(id) | get a node by its id |
+getSelected() | get an array of nodes that are selected |
+getSelectedOne() | return the first one if multiple nodes are selected |
+setAttr(node, key, val) <br> setAttr(node, key, subKey, val) | set an attribute of a node | 
+getAttr(node, key) <br> getAttr(node, key, subKey) | get an attribute of a node |
+setTitle(node, title) | set the title of a node | it will emit a rename event
+edit(node) | make a node's title editable |
+quitEdit(node) | make a node's title not editable |
+getTitleElement(node) | get a node's title element |
+focus(node) | give focus to a node's input box if its title is being editted |
+getNewTitle(node) | get the new title of a node when it's being editted |
+deselect(node) | deselect a node |
+select(node) | select a node |
+hideContextMenuOnDisplay() | hide the contextmenu |
+create(node, parentNode, pos) | add a node to the parentNode  |
+remove(node) | remove a node |
+move(node, toParent, toPos) | move a node to a new place |
+search(keyword) | search all the nodes and return the nodes that match the keyword |
+clearSearchResult() | clear all the search results |
+expand(node) | expand a node |
+collapse(node) | collapse a node |
+toggleDirectoryState(node) | expand or collapse a directory node according its state |
+getNodeElement() | get the element of a node |
+getOffset(node) | get the node's offset position |
+setCheckboxState(node, state) | set the state of a checkbox |
+check(node) | check a node's checkbox |
+uncheck(node) | uncheck a node's checkbox |
+toggleCheckbox(node) | check or uncheck a node's checkbox according its state |
+getChecked() | get the checked nodes |
+getUndetermined() | get the undetermined nodes |
+getUnchecked() | get the unchecked nodes |
+
+# TWTree node props
+
+Property | Type | Default | Description | Remark
+---|---|---|---
+id | mixed | | unique identity |
+title | String | | title |
+hasChild | Boolean | false | |
+children | Array | [] | |
+directoryState| String | expanded | the state of a directory node | alternative values：expanded, collapsed, loading
+checkbox.show | Boolean | false | show a checkbox before the node |
+checkbox.disable | Boolean | false | disable the checkbox |
+checkbox.state | String | unchecked | the state of a checkbox | alternative values： checked, unchecked, undetermined
+style.height | String | 2em | the height of the node |
+style.indent | String | 20px | the indent related to its parent node | 
+style.fontSize | String | 12px | font size |
+style.hoverBgColor | String | #e7f4f9 | background color of the node when mouse is hovering on it |
+style.selectedBgColor | String | #bae7ff | background color of the node when it is selected |
+__.isSelected | Boolean | false | |
+__.isEditing | Boolean | false | |
+__.isSearchResult | Boolean | false | is this node match the keyword |
+__.isDroppable  | Boolean | true | |
+__.dragOverArea | String | null | which area the mouse is over on the node | alternative values： top, self, bottom, null
+__.mousex | String  | 0 | mouse's left position relative to the node element's position  |
+__.mousey | String  | 0 | mouse's top position relative to the node element's position  |
+
+# TWTree dragAndDrop props
+
+Property | Type | Description | Remark
+---|---|---|---
+dragNode | Object | the dragged node |
+overNode | Object | the node that mouse is over |
+overArea | String | which area the mouse is over on the node | alternative values： top, self, bottom, null
+isDroppable | Boolean | is it droppable |
+
+# TWTree slots
+
+Name | Bound Variables | Description | Remark
+---|---|---|---
+switcher|node||
+icon|node||
+checkbox|node||
+title|node||
+extra|node| extra content | can be used to show buttons
+contextmenu|node| |
+drag-image|dnd| | |
+drag-arrow|dnd| | |
