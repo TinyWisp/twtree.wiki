@@ -44,9 +44,9 @@ dragEnter (dragAndDrop) | emmited when a dragged node enters a node  |
 dragLeave (dragAndDrop) | emmited when a dragged node leaves a node |
 dragEnd (dragAndDrop) | emmited when a drag operation ends |
 
-# 方法
+# TWTree methods
 
-方法 | 说明 | 备注
+Method | Description | Remark
 ---|---|---
 traverse(fnDoSomething) | traverse all nodes |
 getNode(id) | get a node by its id |
@@ -84,7 +84,7 @@ getUnchecked() | get the unchecked nodes |
 # TWTree node props
 
 Property | Type | Default | Description | Remark
----|---|---|---
+---|---|---|---|---
 id | mixed | | unique identity |
 title | String | | title |
 hasChild | Boolean | false | |
