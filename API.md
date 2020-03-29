@@ -1,10 +1,10 @@
 TWTree props
 
-
 属性 | 类型 | 默认值 | 说明 | 备注
 ---|---|---|---|---
 tree | Array | [] | 树的结点数据 |
 defaultAttrs | Object | {} | 结点默认属性 |
+checkboxLinkage| Boolean | true | 选中取消复选框时，是否对他的父结点或子结点进行联动操作 | 
 maxSelectCount | Number | 1 | 最多选择多少个结点 |
 fnLoadData | Function | null | 加载数据的回调函数 | 
 fnIsDroppable | Function | null | 拖放操作时判断当前是否可放下拖动中的元素 |
@@ -115,3 +115,15 @@ dragNode | Object | 拖动的结点 |
 overNode | Object | 拖放操作时，当前鼠标在哪个结点上 |
 overArea | String | 拖放操作时，鼠标在当前结点上的位置 | 枚举值： top, self, bottom
 isDroppable | Boolean | 是否可放下 |
+
+TWTree slot
+名称 | 变量 | 说明 | 备注
+---|---|---|---
+switcher|node|展开折叠目录及异步加载数据时的那个图标|
+icon|node|图标|
+checkbox|node|复选框|
+title|node|标题|
+extra|node|额外内容|可用来实现按钮功能
+contextmenu|node|右键菜单|
+drag-image|dnd|拖动结点时，跟随鼠标移动的图形|dnd见前面的dragAndDrop|
+drag-arrow|dnd|拖动结点时，显示在结点标题左边的小箭头|dnd见前面的dragAndDrop|
