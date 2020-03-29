@@ -1,4 +1,4 @@
-TWTree props
+# 属性
 
 属性 | 类型 | 默认值 | 说明 | 备注
 ---|---|---|---|---
@@ -17,9 +17,7 @@ fnBeforeCollpase | Function | null | 折叠目录时调用，返回false则停�
 fnBeforeContextMenu | Function | null | 展示右键菜单时调用，返回false则停止展示菜单，返回true则继续 |
 fnMatch | Function | null | 搜索时判断该结点是否和搜索关键词匹配的回调函数 |
 
-
-TWTree events
-
+# 事件
 
 事件 | 说明 | 备注
 ---|---|---
@@ -46,7 +44,7 @@ dragEnter (dragAndDrop) | 拖放操作时，鼠标进入某个结点 |
 dragEnter (dragAndDrop) | 拖放操作时，鼠标离开某个结点 |
 dragEnter (dragAndDrop) | 结束拖放操作 |
 
-TWTree methods
+# 方法
 
 方法 | 说明 | 备注
 ---|---|---
@@ -83,7 +81,7 @@ getUndetermined() | 获取复选框状态不明确的目录结点 |
 getUnchecked() | 获取复选框未被选中的结点 |
 toggleDirectoryState(node) | 展开/折叠目录结点  |
 
-TWTree node props
+# 结点属性
 
 属性 | 类型 | 说明 | 备注
 ---|---|---|---
@@ -108,7 +106,7 @@ __.dragOverArea | String | 拖放操作时，鼠标在该结点上的位置 | �
 __.mousex | String  | 拖放操作时鼠标的位置  |
 __.mousey | String  | 拖放操作时鼠标的位置  |
 
-TWTree dragAndDrop props
+# dragAndDrop属性
 属性 | 类型 | 说明 | 备注
 ---|---|---|---
 dragNode | Object | 拖动的结点 |
@@ -116,7 +114,7 @@ overNode | Object | 拖放操作时，当前鼠标在哪个结点上 |
 overArea | String | 拖放操作时，鼠标在当前结点上的位置 | 枚举值： top, self, bottom
 isDroppable | Boolean | 是否可放下 |
 
-TWTree slot
+# 插槽
 名称 | 变量 | 说明 | 备注
 ---|---|---|---
 switcher|node|展开折叠目录及异步加载数据时的那个图标|
