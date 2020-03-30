@@ -7,7 +7,7 @@ defaultAttrs | Object | {} | default attributes of all nodes |
 checkboxLinkage| Boolean | true | affect its parent and child nodes when user check/uncheck a node's checkbox | 
 maxSelectCount | Number | 1 | max count of nodes that can be selected |
 fnLoadData | Function | null | a callback function for loading data | detail
-fnIsDroppable | Function | null |  |
+fnIsDroppable | Function | null | a callback function used to check if it is allowed to drop the dragged node presently |
 fnBeforeDrag | Function | null | returning false will cancel the action |
 fnBeforeCheck | Function | null | returning false will cancel the action |
 fnBeforeUncheck | Function | null | returning false will cancel the action  |
@@ -15,7 +15,7 @@ fnBeforeSelect | Function | null | returning false will cancel the action |
 fnBeforeExpand | Function | null | returning false will cancel the action |
 fnBeforeCollpase | Function | null | returning false will cancel the action |
 fnBeforeContextMenu | Function | null | returning false will cancel the action |
-fnMatch | Function | null |  |
+fnMatch | Function | null | a callback function that checks if a node matches the keyword |
 
 # TWTree events
 
@@ -98,6 +98,12 @@ style.indent | String | 20px | the indent related to its parent node |
 style.fontSize | String | 12px | font size |
 style.hoverBgColor | String | #e7f4f9 | background color of the node when mouse is hovering on it |
 style.selectedBgColor | String | #bae7ff | background color of the node when it is selected |
+__.parent | Object |  |  parent node |
+__.path | Object |  | an array of ancestor nodes  |
+__.depth | Object |  | depth |
+__.pos | Object |  | position |
+__.gpos | Object |  | global position |
+__.isVisible | Boolean | | |
 __.isSelected | Boolean | false | |
 __.isEditing | Boolean | false | |
 __.isSearchResult | Boolean | false | is this node match the keyword |
@@ -127,3 +133,19 @@ extra|node| extra content | can be used to show buttons
 contextmenu|node| |
 drag-image|dnd| | |
 drag-arrow|dnd| | |
+
+![slots](https://github.com/TinyWisp/twtree/blob/master/public/slots.png)
+
+# Demo
+
+demo | source
+ --- | ---
+ [basic](https://tinywisp.github.io/twtree/#/example/basic) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/BasicExample.vue)
+ [checkbox](https://tinywisp.github.io/twtree/#/example/checkbox) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/CheckboxExample.vue)
+ [ansyc loading](https://tinywisp.github.io/twtree/#/example/async) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/AsyncExample.vue)
+ [edit](https://tinywisp.github.io/twtree/#/example/edit) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/EditExample.vue)
+ [button](https://tinywisp.github.io/twtree/#/example/button) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/ButtonExample.vue)
+ [drag and drop](https://tinywisp.github.io/twtree/#/example/drag-and-drop) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/DragAndDropExample.vue)
+ [context menu](https://tinywisp.github.io/twtree/#/example/contextmenu) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/ContextMenuExample.vue)
+ [search](https://tinywisp.github.io/twtree/#/example/search) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/SearchExample.vue)
+ [custom appearance](https://tinywisp.github.io/twtree/#/example/custom-appearance) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/CustomAppearanceExample.vue)
