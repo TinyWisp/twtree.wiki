@@ -181,6 +181,7 @@ demo | source
  [drag and drop](https://tinywisp.github.io/twtree/#/example/drag-and-drop) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/DragAndDropExample.vue)
  [context menu](https://tinywisp.github.io/twtree/#/example/contextmenu) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/ContextMenuExample.vue)
  [search](https://tinywisp.github.io/twtree/#/example/search) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/SearchExample.vue)
+ [multiple select](https://tinywisp.github.io/twtree/#/example/multi-select) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/MultiSelectExample.vue)
  [custom appearance](https://tinywisp.github.io/twtree/#/example/custom-appearance) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/CustomAppearanceExample.vue)
 
 # License
