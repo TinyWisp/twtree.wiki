@@ -1,3 +1,35 @@
+* [Features](#features)
+* [Getting Started](#getting-started)
+* API
+   * [props](#twtree-props)
+   * [events](#twtree-events)
+   * [methods](#twtree-methods)
+   * [node props](#twtree-node-props)
+   * [dragAndDrop props](#twtree-draganddrop-props)
+   * [slots](#twtree-slots)
+* [Demo](#demo)
+* [License](#license)
+
+# Features
+ * checkbox
+ * async loading
+ * drag and drop
+ * context menu
+ * button
+ * customizable appearance
+
+# Getting Started
+
+ npm
+ ```
+   npm install twtree --save
+ ```
+
+ import the library
+ ```
+   import TWTree from 'twtree'
+ ```
+
 # TWTree props
 
 Property | Type | Default | Description | Remark
@@ -5,6 +37,7 @@ Property | Type | Default | Description | Remark
 tree | Array | [] | an array of nestable nodes which forms the tree |
 defaultAttrs | Object | {} | default attributes of all nodes |
 checkboxLinkage| Boolean | true | affect its parent and child nodes when user check/uncheck a node's checkbox | 
+multiSelect | Boolean | true | specifies whether the user is able to select multiple nodes |
 fnLoadData | Function | null | a callback function for loading data | detail
 fnIsDroppable | Function | null | a callback function used to check if it is allowed to drop the dragged node presently |
 fnBeforeDrag | Function | null | returning false will cancel the action |
@@ -90,7 +123,7 @@ title | String | | title |
 hasChild | Boolean | false | |
 children | Array | [] | |
 directoryState| String | expanded | the state of a directory node | alternative values：expanded, collapsed, loading
-selected | Boolean | false | is this node selected |
+selected | Boolean | false | whether is selected |
 checkbox.show | Boolean | false | show a checkbox before the node |
 checkbox.disable | Boolean | false | disable the checkbox |
 checkbox.state | String | unchecked | the state of a checkbox | alternative values： checked, unchecked, undetermined
@@ -104,10 +137,10 @@ __.path | Object |  | an array of ancestor nodes  |
 __.depth | Object |  | depth |
 __.pos | Object |  | position |
 __.gpos | Object |  | global position |
-__.isVisible | Boolean | | |
-__.isEditing | Boolean | false | |
+__.isVisible | Boolean | | whether is visible | 
+__.isEditing | Boolean | false | whether the user is editing the title |
 __.isSearchResult | Boolean | false | is this node match the keyword |
-__.isDroppable  | Boolean | true | |
+__.isDroppable  | Boolean | true | whether the dragged node is is able to be dropped presently |
 __.dragOverArea | String | null | which area the mouse is over on the node | alternative values： top, self, bottom, null
 __.mousex | String  | 0 | mouse's left position relative to the node element's position  |
 __.mousey | String  | 0 | mouse's top position relative to the node element's position  |
@@ -134,7 +167,7 @@ contextmenu|node| |
 drag-image|dnd| | |
 drag-arrow|dnd| | |
 
-![slots](https://github.com/TinyWisp/twtree/blob/master/public/slots.png)
+![slots](https://tinywisp.github.io/twtree/slots.png)
 
 # Demo
 
@@ -149,3 +182,7 @@ demo | source
  [context menu](https://tinywisp.github.io/twtree/#/example/contextmenu) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/ContextMenuExample.vue)
  [search](https://tinywisp.github.io/twtree/#/example/search) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/SearchExample.vue)
  [custom appearance](https://tinywisp.github.io/twtree/#/example/custom-appearance) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/CustomAppearanceExample.vue)
+
+# License
+ * MIT
+ * Everyone can use it freely for commercial purpose.
