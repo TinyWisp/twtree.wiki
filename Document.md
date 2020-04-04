@@ -5,7 +5,6 @@ Property | Type | Default | Description | Remark
 tree | Array | [] | an array of nestable nodes which forms the tree |
 defaultAttrs | Object | {} | default attributes of all nodes |
 checkboxLinkage| Boolean | true | affect its parent and child nodes when user check/uncheck a node's checkbox | 
-maxSelectCount | Number | 1 | max count of nodes that can be selected |
 fnLoadData | Function | null | a callback function for loading data | detail
 fnIsDroppable | Function | null | a callback function used to check if it is allowed to drop the dragged node presently |
 fnBeforeDrag | Function | null | returning false will cancel the action |
@@ -32,6 +31,7 @@ keyup (node, event) | emitted when the user releases a key in an input box |
 keypress (node, event) | emitted when the user presses a key in an input box |
 deselect (node) | emitted when a node is deselected |
 select (node) | emitted when a node is selected |
+click (node) | emitted when the user clicks on a node |
 create (node) | emitted when a node is added |
 remove (node) | emitted when a node is removed |
 move (node, fromParent, fromPos, toParent, toPos) | emitted when the user moves a node to another place|
@@ -90,6 +90,7 @@ title | String | | title |
 hasChild | Boolean | false | |
 children | Array | [] | |
 directoryState| String | expanded | the state of a directory node | alternative values：expanded, collapsed, loading
+selected | Boolean | false | is this node selected |
 checkbox.show | Boolean | false | show a checkbox before the node |
 checkbox.disable | Boolean | false | disable the checkbox |
 checkbox.state | String | unchecked | the state of a checkbox | alternative values： checked, unchecked, undetermined
