@@ -105,7 +105,6 @@ __.depth | Object |  | depth |
 __.pos | Object |  | position |
 __.gpos | Object |  | global position |
 __.isVisible | Boolean | | |
-__.isSelected | Boolean | false | |
 __.isEditing | Boolean | false | |
 __.isSearchResult | Boolean | false | is this node match the keyword |
 __.isDroppable  | Boolean | true | |
