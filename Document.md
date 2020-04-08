@@ -9,6 +9,7 @@
    * [slots](#twtree-slots)
 * [Demo](#demo)
 * [License](#license)
+* [About the icons](#about-the-icons)
 
 # Features
  * checkbox
@@ -187,3 +188,10 @@ demo | source
 # License
  * MIT
  * Everyone can use it freely for commercial purpose.
+
+# About the icons
+Icons in TWTree component and these demos are from:
+ *  [bytesize icons](https://github.com/danklammer/bytesize-icons)
+ *  [material icons](https://github.com/danklammer/bytesize-icons)
+ *  [feather icons](https://feathericons.com/)
+ *  [kde](https://kde.org/)
