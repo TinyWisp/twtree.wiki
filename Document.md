@@ -9,7 +9,7 @@
    * [slots](#twtree-slots)
 * [Demo](#demo)
 * [License](#license)
-* [About the icons](#about-the-icons)
+* [Thanks](#thanks)
 
 # Features
  * checkbox
@@ -189,7 +189,7 @@ demo | source
  * MIT
  * Everyone can use it freely for commercial purpose.
 
-# About the icons
+# Thanks
 Icons in TWTree component and these demos are from:
  *  [bytesize icons](https://github.com/danklammer/bytesize-icons)
  *  [material icons](https://github.com/danklammer/bytesize-icons)
