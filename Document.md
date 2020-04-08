@@ -38,16 +38,16 @@ tree | Array | [] | an array of nestable nodes which forms the tree |
 defaultAttrs | Object | {} | default attributes of all nodes |
 checkboxLinkage| Boolean | true | affect its parent and child nodes when user check/uncheck a node's checkbox | 
 multiSelect | Boolean | true | specifies whether the user is able to select multiple nodes |
-fnLoadData | Function | null | a callback function for loading data | detail
-fnIsDroppable | Function | null | a callback function used to check if it is allowed to drop the dragged node presently |
-fnBeforeDrag | Function | null | returning false will cancel the action |
-fnBeforeCheck | Function | null | returning false will cancel the action |
-fnBeforeUncheck | Function | null | returning false will cancel the action  |
-fnBeforeSelect | Function | null | returning false will cancel the action |
-fnBeforeExpand | Function | null | returning false will cancel the action |
-fnBeforeCollpase | Function | null | returning false will cancel the action |
-fnBeforeContextMenu | Function | null | returning false will cancel the action |
-fnMatch | Function | null | a callback function that checks if a node matches the keyword |
+fnLoadData | Function(node) | null | a callback function for loading data | return an array of nodes or a promise which will resolve to an array of nodes
+fnIsDroppable | Function(dragAndOver) | null | a callback function used to check if it is allowed to drop the dragged node presently |
+fnBeforeDrag | Function(node) | null | returning false will cancel the action |
+fnBeforeCheck | Function(node) | null | returning false will cancel the action |
+fnBeforeUncheck | Function(node) | null | returning false will cancel the action  |
+fnBeforeSelect | Function(node) | null | returning false will cancel the action |
+fnBeforeExpand | Function(node) | null | returning false will cancel the action |
+fnBeforeCollpase | Function(node) | null | returning false will cancel the action |
+fnBeforeContextMenu | Function(node) | null | returning false will cancel the action |
+fnMatch | Function(node, keyword) | null | a callback function that checks if a node matches the keyword |
 
 # TWTree events
 
