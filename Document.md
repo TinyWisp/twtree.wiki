@@ -154,6 +154,8 @@ __.dragOverArea | String | null | which area the mouse is over on the node. alte
 __.mousex | String  | 0 | mouse's left position relative to the node element's position
 __.mousey | String  | 0 | mouse's top position relative to the node element's position
 
+![some important attributes of __](https://tinywisp.github.io/twtree/node-internal-attributes.png)
+
 # TWTree dragAndDrop props
 
 Property | Type | Description
