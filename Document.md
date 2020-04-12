@@ -122,6 +122,8 @@ getUnchecked() | get the unchecked nodes
 
 # TWTree node props
 
+__.xxx, which are very useful sometimes, are generated and maintained by the component automatically, and you should avoid mutating them manually. 
+
 Property | Type | Default | Description
 ---|---|---|---
 id | mixed | | unique identity
