@@ -51,7 +51,7 @@ fnBeforeSelect | Function(node) | null | returning false will cancel the action
 fnBeforeExpand | Function(node) | null | returning false will cancel the action
 fnBeforeCollpase | Function(node) | null | returning false will cancel the action
 fnBeforeContextMenu | Function(node) | null | returning false will cancel the action
-fnMatch | Function(node, keyword) | null | a callback function that checks if a node matches the keyword
+fnMatch | Function(node, keyword) | null | when searching, it will be used to check if a node matches the keyword
 
 # TWTree events
 
@@ -85,11 +85,11 @@ dragEnd (dragAndDrop) | emmited when a drag operation ends
 
 Method | Description
 ---|---
-traverse(fnDoSomething) | traverse all nodes
+traverse(fnDoSomething) | traverse all nodes. fnDoSomething(node)
 getNode(id) | get a node by its id
 getNestedTree | return a nested tree
 getFlatTree | return an array that inclues all the nodes
-getSelected() | get an array of nodes that are selected
+getSelected() | return an array of nodes that are selected
 getSelectedOne() | return the first one if multiple nodes are selected
 setAttr(node, key, val) <br> setAttr(node, key, subKey, val) | set an attribute of a node
 getAttr(node, key) <br> getAttr(node, key, subKey) | get an attribute of a node
