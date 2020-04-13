@@ -58,7 +58,7 @@ fnMatch | Function(node, keyword) | null | when searching, it will be used to ch
 Event | Description
 ---|---
 rename (node, node.title, title) | emitted when a node's title is changed
-edit (node) | emitted when a node's title is changed into edit mode
+edit (node) | emitted when a node's title is switched to edit mode
 quitEdit (node) | emmited when a node's title quits edit mode
 focus (node, event) | emitted when focus is given to an input box
 blur (node, event) | emitted when an input box lose its focus
