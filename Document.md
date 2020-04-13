@@ -93,7 +93,7 @@ getSelected() | return an array of nodes that are selected
 getSelectedOne() | return the first one if multiple nodes are selected
 setAttr(node, key, val) <br> setAttr(node, key, subKey, val) | set an attribute of a node
 getAttr(node, key) <br> getAttr(node, key, subKey) | get an attribute of a node
-setTitle(node, title) | set the title of a node. it will emit a rename event
+setTitle(node, title) | set the title of a node
 edit(node) | make a node's title editable
 quitEdit(node) | make a node's title not editable
 getTitleElement(node) | get a node's title element
