@@ -41,7 +41,7 @@ checkboxLinkage| Boolean | true | affect its parent and child nodes when user ch
 dragImageOffsetX | String | 20px | the image's horizontal position relative to the mouse pointer while the user is dragging a node
 dragImageOffsetY | String | 10px | the image's vertical position relative to the mouse pointer while the user is dragging a node
 animationDuration | String | 0.5s | how long the animation should take. when set to 0, the animations will be disabled
-multiSelect | Boolean | true | specifies whether the user is able to select multiple nodes
+multiSelect | Boolean | false | specifies whether the user is able to select multiple nodes
 fnLoadData | Function(node) | null | a callback function for loading data. return an array of nodes or a promise which will resolve to an array of nodes
 fnIsDroppable | Function(dragAndOver) | null | a callback function used to check if it is allowed to drop the dragged node presently
 fnBeforeDrag | Function(node) | null | returning false will cancel the action
