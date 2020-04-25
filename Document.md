@@ -51,7 +51,6 @@ fnBeforeSelect | Function(node) | null | returning false will cancel the action
 fnBeforeExpand | Function(node) | null | returning false will cancel the action
 fnBeforeCollpase | Function(node) | null | returning false will cancel the action
 fnBeforeContextMenu | Function(node) | null | returning false will cancel the action
-fnMatch | Function(node, keyword) | null | when searching, it will be used to check if a node matches the keyword
 
 # TWTree events
 
@@ -105,7 +104,8 @@ hideContextMenuOnDisplay() | hide the contextmenu
 create(node, parentNode, pos) | add a node to the parentNode
 remove(node) | remove a node
 move(node, toParent, toPos) | move a node to a new place
-search(keyword) | search all the nodes and return the nodes that match the keyword
+search(keyword, fnMatch) | search all the nodes and return the nodes that match the keyword [detail](#search)
+sort(node, recursive, fnCompare) | sort a node's children [detail](#sort)
 clearSearchResult() | clear all the search results
 expand(node) | expand a node
 collapse(node) | collapse a node
@@ -180,6 +180,35 @@ drag-arrow|dnd| |
 
 ![slots](https://tinywisp.github.io/twtree/slots.png)
 
+# search
+_**Prototype**_: search(keyword, fnMatch)  
+_**Description**_: Search the tree and return the matched nodes.  
+
+##### *Parameters*
+
+*keyword*: string or other types.  
+*fnMatch*: function(node, keyword), a callback function used to check if a node matches the keyword. it returns true or false.
+
+fnMatch is optional. if it is null or not passed, the search method will search the tree by node's title.  
+
+##### *Return value*
+
+*Array*: an array of nodes.
+
+# sort
+_**Prototype**_: sort(node, recursive, fnCompare)  
+_**Description**_: sort a node's children using a user-defined comparison function.  
+
+##### *Parameters*
+
+*node*: object|null. if it is null, the method will sort the nodes whose depth is 1.  
+*recursive*: boolean.  
+*fnCompare*: function(node1, node2).  
+  * if fnCompare(node1, node2) returns a positive integer, node1 will come first.
+  * if fnCompare(node1, node2) returns a negative integer, node2 will come first.
+  * if fnCompare(node1, node2) returns zero, the two node's positions will be left unchanged.
+  * if fnCompare is null or not passed, the method will sort node's children by their titles.
+
 # Demo
 
 demo | source
@@ -194,6 +223,7 @@ demo | source
  [context menu](https://tinywisp.github.io/twtree/#/example/contextmenu) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/ContextMenuExample.vue)
  [search](https://tinywisp.github.io/twtree/#/example/search) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/SearchExample.vue)
  [multiple select](https://tinywisp.github.io/twtree/#/example/multi-select) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/MultiSelectExample.vue)
+ [sort](https://tinywisp.github.io/twtree/#/example/sort) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/SortExample.vue)
  [custom appearance](https://tinywisp.github.io/twtree/#/example/custom-appearance) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/CustomAppearanceExample.vue)
 
 # License
