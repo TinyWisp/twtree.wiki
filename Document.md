@@ -150,7 +150,7 @@ __.isVisible | Boolean | | whether is visible
 __.isEditing | Boolean | false | whether the user is editing the title
 __.isSearchResult | Boolean | false | whether the node matches the keyword
 __.isDroppable  | Boolean | true | whether the dragged node is is able to be dropped presently
-__.dragOverArea | String | null | which area the mouse is over on the node. alternative values： top, self, bottom, null
+__.dragOverArea | String | null | which area the mouse is over on the node. alternative values： prev, self, next, null
 __.mousex | String  | 0 | mouse's left position relative to the node element's position
 __.mousey | String  | 0 | mouse's top position relative to the node element's position
 
@@ -162,7 +162,7 @@ Property | Type | Description
 ---|---|---
 dragNode | Object | the dragged node
 overNode | Object | the node that mouse is over
-overArea | String | which area the mouse is over on the node. alternative values： top, self, bottom, null
+overArea | String | which area the mouse is over on the node. alternative values： prev, self, next, null
 isDroppable | Boolean | wether it is droppable
 
 # TWTree slots
