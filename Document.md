@@ -8,6 +8,8 @@
    * [dragAndDrop props](#twtree-draganddrop-props)
    * [slots](#twtree-slots)
 * Detail
+   * [method: create](#create)
+   * [method: move](#move)
    * [method: search](#search)
    * [method: sort](#sort)
 * [Demo](#demo)
@@ -39,21 +41,21 @@
 Property | Type | Default | Description
 ---|---|---|---
 tree | Array | [] | an array of nestable nodes which forms the tree
-defaultAttrs | object | {} | default attributes of all nodes
-checkboxLinkage| boolean | true | affect its parent and child nodes when user check/uncheck a node's checkbox
-dragImageOffsetX | string | 20px | the image's horizontal position relative to the mouse pointer while the user is dragging a node
-dragImageOffsetY | string | 10px | the image's vertical position relative to the mouse pointer while the user is dragging a node
-animationDuration | string | 0.5s | how long the animation should take. when set to 0, the animations will be disabled
-multiSelect | boolean | false | specifies whether the user is able to select multiple nodes
-fnLoadData | function(node) | null | a callback function for loading data. return an array of nodes or a promise which will resolve to an array of nodes
-fnIsDroppable | function(dragAndOver) | null | a callback function used to check if it is allowed to drop the dragged node presently
-fnBeforeDrag | function(node) | null | returning false will cancel the action
-fnBeforeCheck | function(node) | null | returning false will cancel the action
-fnBeforeUncheck | function(node) | null | returning false will cancel the action
-fnBeforeSelect | function(node) | null | returning false will cancel the action
-fnBeforeExpand | function(node) | null | returning false will cancel the action
-fnBeforeCollpase | function(node) | null | returning false will cancel the action
-fnBeforeContextMenu | function(node) | null | returning false will cancel the action
+defaultAttrs | Object | {} | default attributes of all nodes
+checkboxLinkage| Boolean | true | affect its parent and child nodes when user check/uncheck a node's checkbox
+dragImageOffsetX | String | 20px | the image's horizontal position relative to the mouse pointer while the user is dragging a node
+dragImageOffsetY | String | 10px | the image's vertical position relative to the mouse pointer while the user is dragging a node
+animationDuration | String | 0.5s | how long the animation should take. when set to 0, the animations will be disabled
+multiSelect | Boolean | false | specifies whether the user is able to select multiple nodes
+fnLoadData | Function(node) | null | a callback function for loading data. return an array of nodes or a promise which will resolve to an array of nodes
+fnIsDroppable | Function(dragAndOver) | null | a callback function used to check if it is allowed to drop the dragged node presently
+fnBeforeDrag | Function(node) | null | returning false will cancel the action
+fnBeforeCheck | Function(node) | null | returning false will cancel the action
+fnBeforeUncheck | Function(node) | null | returning false will cancel the action
+fnBeforeSelect | Function(node) | null | returning false will cancel the action
+fnBeforeExpand | Function(node) | null | returning false will cancel the action
+fnBeforeCollpase | Function(node) | null | returning false will cancel the action
+fnBeforeContextMenu | Function(node) | null | returning false will cancel the action
 
 # TWTree events
 
@@ -104,9 +106,9 @@ getNewTitle(node) | get the new title of a node when it's being editted
 deselect(node) | deselect a node
 select(node) | select a node
 hideContextMenuOnDisplay() | hide the contextmenu
-create(node, parentNode, pos) | add a node to the parentNode
+create(node, parentNode, pos) <br> create(node, parentNode) | add a child node to the parentNode [detail](#create)
 remove(node) | remove a node
-move(node, toParent, toPos) | move a node to a new place
+move(node, toParent, toPos) <br> move(node, toParent) | move a node to a new place [detail](#move)
 search(keyword, fnMatch) <br> search(keywrod) | search all the nodes and return the nodes that match the keyword [detail](#search)
 sort(node, recursive, fnCompare) <br> sort(node, recursive) | sort a node's children [detail](#sort)
 clearSearchResult() | clear all the search results
@@ -130,32 +132,32 @@ __.xxx, which are very useful sometimes, are generated and maintained by the com
 Property | Type | Default | Description
 ---|---|---|---
 id | any | | unique identity
-title | string | | title
-hasChild | boolean | false |
+title | String | | title
+hasChild | Boolean | false |
 children | Array | [] |
-directoryState| string | expanded | the state of a directory node. alternative values：expanded, collapsed, loading
-selected | boolean | false | whether is selected
-checkbox.show | boolean | false | show a checkbox before the node
-checkbox.disable | boolean | false | disable the checkbox
-checkbox.state | string | unchecked | the state of a checkbox. alternative values： checked, unchecked, undetermined
-style.height | string | 2em | the height of the node
-style.indent | string | 20px | the indent related to its parent node
-style.fontSize | string | 12px | font size
-style.hoverBgColor | string | #e7f4f9 | background color of the node when mouse is hovering on it
-style.dragOverBgColor | string | #e7f4f9 | background color of the node when another node is being dragged over it
-style.selectedBgColor | string | #bae7ff | background color of the node when it is selected
-__.parent | object |  |  parent node
-__.path | object |  | an array of ancestor nodes
-__.depth | object |  | depth
-__.pos | object |  | position
-__.gpos | object |  | global position
-__.isVisible | boolean | | whether is visible
-__.isEditing | boolean | false | whether the user is editing the title
-__.isSearchResult | boolean | false | whether the node matches the keyword
-__.isDroppable  | boolean | true | whether the dragged node is is able to be dropped presently
-__.dragOverArea | string | null | which area the mouse is over on the node. alternative values： prev, self, next, null
-__.mousex | string  | 0 | mouse's left position relative to the node element's position
-__.mousey | string  | 0 | mouse's top position relative to the node element's position
+directoryState| String | expanded | the state of a directory node. alternative values：expanded, collapsed, loading
+selected | Boolean | false | whether is selected
+checkbox.show | Boolean | false | show a checkbox before the node
+checkbox.disable | Boolean | false | disable the checkbox
+checkbox.state | String | unchecked | the state of a checkbox. alternative values： checked, unchecked, undetermined
+style.height | String | 2em | the height of the node
+style.indent | String | 20px | the indent related to its parent node
+style.fontSize | String | 12px | font size
+style.hoverBgColor | String | #e7f4f9 | background color of the node when mouse is hovering on it
+style.dragOverBgColor | String | #e7f4f9 | background color of the node when another node is being dragged over it
+style.selectedBgColor | String | #bae7ff | background color of the node when it is selected
+__.parent | Object |  |  parent node
+__.path | Object |  | an array of ancestor nodes
+__.depth | Object |  | depth
+__.pos | Object |  | position
+__.gpos | Object |  | global position
+__.isVisible | Boolean | | whether is visible
+__.isEditing | Boolean | false | whether the user is editing the title
+__.isSearchResult | Boolean | false | whether the node matches the keyword
+__.isDroppable  | Boolean | true | whether the dragged node is is able to be dropped presently
+__.dragOverArea | String | null | which area the mouse is over on the node. alternative values： prev, self, next, null
+__.mousex | String  | 0 | mouse's left position relative to the node element's position
+__.mousey | String  | 0 | mouse's top position relative to the node element's position
 
 ![some important attributes of __](https://tinywisp.github.io/twtree/node-internal-attributes.png)
 
@@ -163,10 +165,10 @@ __.mousey | string  | 0 | mouse's top position relative to the node element's po
 
 Property | Type | Description
 ---|---|---
-dragNode | object | the dragged node
-overNode | object | the node that mouse is over
-overArea | string | which area the mouse is over on the node. alternative values： prev, self, next, null
-isDroppable | boolean | wether it is droppable
+dragNode | Object | the dragged node
+overNode | Object | the node that mouse is over
+overArea | String | which area the mouse is over on the node. alternative values： prev, self, next, null
+isDroppable | Boolean | wether it is droppable
 
 # TWTree slots
 
@@ -183,6 +185,28 @@ drag-arrow|dnd| |
 
 ![slots](https://tinywisp.github.io/twtree/slots.png)
 
+# create
+**Prototype**: create(node, parentNode, pos), create(node, parentNode)
+**Description**: add a child node to the parentNode.
+**Parameters**:
+Name|Type|Description
+---|---|---
+node | Object |
+parentNode | Object|null |
+pos | Number | optional. <br> the position to insert at. <br> if not provided, the node will be added at the end of the list of the parentNode's child nodes.
+
+
+# move
+**Prototype**: move(node, toParent, toPos), move(node, toParent)
+**Description**: move the node to a new place.
+**Parameters**:
+Name|Type|Description
+---|---|---
+node | Object |
+toParent | Object|null | the new parent. 
+toPos | Number | optional. <br> the new position to insert at.  <br> if not provided, the node will be added at the end of the list of the toParent's child nodes.
+
+
 # search
 **Prototype**: search(keyword, fnMatch), search(keyword)  
 **Description**: search the tree and return the matched nodes.
@@ -190,7 +214,7 @@ drag-arrow|dnd| |
 Name|Type|Description
 ---|---|---
 keyword| any |
-fnMatch | function(node, keyword) | optional. <br> it is a function that checks if a node matches the keyword, and it must return true or false. <br> if it is not provided and keyword is a string, the method will search the tree by nodes' titles.
+fnMatch | Function(node, keyword) | optional. <br> it is a function that checks if a node matches the keyword, and it must return true or false. <br> if it is not provided and keyword is a string, the method will search the tree by nodes' titles.
 
 
 # sort
@@ -199,9 +223,9 @@ fnMatch | function(node, keyword) | optional. <br> it is a function that checks 
 **Parameters**:
 Name|Type|Description
 ---|---|---
-node | object\|null | if it is null, the method will sort the top level nodes.
-recursive | boolean |
-fnCompare | function(node1, node2) | optional. <br>it is the function that compares two nodes, and it must return an integer. <br> return value meaning: <br> &nbsp;&nbsp;<0, node1 will come first. <br>&nbsp;&nbsp; >0, node2 will come first. <br> &nbsp;&nbsp;=0, the two node's positions will be left unchanged. <br> if it is not supplied, the method will sort the nodes by their titles.
+node | Object\|null | if it is null, the method will sort the top level nodes.
+recursive | Boolean |
+fnCompare | Function(node1, node2) | optional. <br>it is the function that compares two nodes, and it must return an integer. <br> return value meaning: <br> &nbsp;&nbsp;<0, node1 will come first. <br>&nbsp;&nbsp; >0, node2 will come first. <br> &nbsp;&nbsp;=0, the two node's positions will be left unchanged. <br> if it is not supplied, the method will sort the nodes by their titles.
 
 
 # Demo
