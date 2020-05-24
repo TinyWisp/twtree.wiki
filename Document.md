@@ -146,6 +146,10 @@ style.fontSize | String | 12px | font size
 style.hoverBgColor | String | #e7f4f9 | background color of the node when mouse is hovering on it
 style.dragOverBgColor | String | #e7f4f9 | background color of the node when another node is being dragged over it
 style.selectedBgColor | String | #bae7ff | background color of the node when it is selected
+style.switcherMarginRight | String | 0.1em | right margin of the directory node's state icon
+style.iconMarginRight | String | 0.5em | right margin of the node's icon
+style.checkboxMarginRight | String | 0.1em | right margin of the node's checkbox
+style.extraFloatRight | Boolean | false | whether the slot 'extra' float to right 
 __.parent | Object |  |  parent node
 __.path | Object |  | an array of ancestor nodes
 __.depth | Object |  | depth
@@ -186,24 +190,24 @@ drag-arrow|dnd| |
 ![slots](https://tinywisp.github.io/twtree/slots.png)
 
 # create
-**Prototype**: create(node, parentNode, pos), create(node, parentNode)
-**Description**: add a child node to the parentNode.
-**Parameters**:
+**Prototype**: create(node, parentNode, pos), create(node, parentNode)  
+**Description**: add a child node to the parentNode.  
+**Parameters**:  
 Name|Type|Description
 ---|---|---
 node | Object |
-parentNode | Object|null |
+parentNode | Object\|null |
 pos | Number | optional. <br> the position to insert at. <br> if not provided, the node will be added at the end of the list of the parentNode's child nodes.
 
 
 # move
-**Prototype**: move(node, toParent, toPos), move(node, toParent)
-**Description**: move the node to a new place.
-**Parameters**:
+**Prototype**: move(node, toParent, toPos), move(node, toParent)  
+**Description**: move the node to a new place.  
+**Parameters**:  
 Name|Type|Description
 ---|---|---
 node | Object |
-toParent | Object|null | the new parent. 
+toParent | Object\|null | the new parent. 
 toPos | Number | optional. <br> the new position to insert at.  <br> if not provided, the node will be added at the end of the list of the toParent's child nodes.
 
 
@@ -232,23 +236,23 @@ fnCompare | Function(node1, node2) | optional. <br>it is the function that compa
 
 demo | source
  --- | ---
- [basic](https://tinywisp.github.io/twtree/#/example/basic) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/BasicExample.vue)
- [checkbox](https://tinywisp.github.io/twtree/#/example/checkbox) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/CheckboxExample.vue)
- [radio button](https://tinywisp.github.io/twtree/#/example/radio-button) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/RadioButtonExample.vue)
- [ansyc loading](https://tinywisp.github.io/twtree/#/example/async) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/AsyncExample.vue)
- [edit](https://tinywisp.github.io/twtree/#/example/edit) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/EditExample.vue)
- [button](https://tinywisp.github.io/twtree/#/example/button) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/ButtonExample.vue)
- [drag and drop](https://tinywisp.github.io/twtree/#/example/drag-and-drop) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/DragAndDropExample.vue)
- [context menu](https://tinywisp.github.io/twtree/#/example/contextmenu) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/ContextMenuExample.vue)
- [search](https://tinywisp.github.io/twtree/#/example/search) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/SearchExample.vue)
- [multiple select](https://tinywisp.github.io/twtree/#/example/multi-select) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/MultiSelectExample.vue)
- [sort](https://tinywisp.github.io/twtree/#/example/sort) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/SortExample.vue)
- [no root](https://tinywisp.github.io/twtree/#/example/no-root) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/NoRootExample.vue)
- [custom appearance](https://tinywisp.github.io/twtree/#/example/custom-appearance) | [source](https://github.com/TinyWisp/twtree/blob/master/src/views/CustomAppearanceExample.vue)
+ [basic](https://tinywisp.github.io/twtree/#/example/basic) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/BasicExample.vue)
+ [checkbox](https://tinywisp.github.io/twtree/#/example/checkbox) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/CheckboxExample.vue)
+ [radio button](https://tinywisp.github.io/twtree/#/example/radio-button) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/RadioButtonExample.vue)
+ [ansyc loading](https://tinywisp.github.io/twtree/#/example/async) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/AsyncExample.vue)
+ [edit](https://tinywisp.github.io/twtree/#/example/edit) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/EditExample.vue)
+ [button](https://tinywisp.github.io/twtree/#/example/button) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/ButtonExample.vue)
+ [drag and drop](https://tinywisp.github.io/twtree/#/example/drag-and-drop) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/DragAndDropExample.vue)
+ [context menu](https://tinywisp.github.io/twtree/#/example/contextmenu) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/ContextMenuExample.vue)
+ [search](https://tinywisp.github.io/twtree/#/example/search) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/SearchExample.vue)
+ [multiple select](https://tinywisp.github.io/twtree/#/example/multi-select) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/MultiSelectExample.vue)
+ [sort](https://tinywisp.github.io/twtree/#/example/sort) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/SortExample.vue)
+ [no root](https://tinywisp.github.io/twtree/#/example/no-root) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/NoRootExample.vue)
+ [custom appearance](https://tinywisp.github.io/twtree/#/example/custom-appearance) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/CustomAppearanceExample.vue)
 
 # License
  * MIT
- * Everyone can use it freely for commercial purpose.
+ * It's free for commercial use.
 
 # Thanks
 Icons in TWTree component and these demos are from:
