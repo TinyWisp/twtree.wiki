@@ -36,6 +36,78 @@
    import TWTree from 'twtree'
  ```
 
+ example
+ ```javascript
+<template>
+  <div id="app">
+    <TWTree :tree="tree" ref="tree" class="tree" />
+  </div>
+</template>
+
+<script>
+import TWTree from 'twtree'
+
+export default {
+  name: 'App',
+  components: {
+    TWTree
+  },
+  data() {
+    return {
+      tree: [
+        {
+          id: 1,
+          title: 'ROOT',
+          hasChild: true,
+          children: [
+            {
+              id: 2,
+              title: 'child 1',
+            },
+            {
+              id: 3,
+              title: 'child 2',
+              hasChild: true,
+              children: [
+                {
+                  id: 4,
+                  title: 'child 2-1'
+                },
+                {
+                  id: 5,
+                  title: 'child 2-2'
+                },
+                {
+                  id: 6,
+                  title: 'child 2-3'
+                }
+              ],
+            },
+            {
+              id: 7,
+              title: 'child 3'
+            },
+            {
+              id: 8,
+              title: 'child 4'
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+</script>
+
+<style scoped>
+.tree {
+  width: 200px;
+  height: 300px;
+}
+</style>
+
+ ```
+
 # TWTree props
 
 Property | Type | Default | Description
@@ -234,7 +306,7 @@ fnCompare | Function(node1, node2) | optional. <br>it is the function that compa
 
 # Demo
 
-demo | source
+demo | code
  --- | ---
  [basic](https://tinywisp.github.io/twtree/#/example/basic) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/BasicExample.vue)
  [checkbox](https://tinywisp.github.io/twtree/#/example/checkbox) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/CheckboxExample.vue)
