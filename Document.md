@@ -36,7 +36,7 @@
    import TWTree from 'twtree'
  ```
 
- example
+ usage
  ```javascript
 <template>
   <div id="app">
