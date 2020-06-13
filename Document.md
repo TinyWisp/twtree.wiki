@@ -12,7 +12,7 @@
    * [method: move](#move)
    * [method: search](#search)
    * [method: sort](#sort)
-* FAQ
+* Q&A
    * [how to set attributes for all the nodes?](#how-to-set-attributes-for-all-the-nodes)
    * [how to set attributes for all the nodes, except specified ones?](#how-to-set-attributes-for-all-the-nodes-except-specified-ones)
 * [Demo](#demo)
