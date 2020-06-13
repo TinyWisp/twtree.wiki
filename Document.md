@@ -12,6 +12,9 @@
    * [method: move](#move)
    * [method: search](#search)
    * [method: sort](#sort)
+* FAQ
+   * how to set attributes for all the nodes?
+   * how to set attributes for all the nodes, except specified ones?
 * [Demo](#demo)
 * [License](#license)
 * [Thanks](#thanks)
@@ -307,6 +310,71 @@ Name|Type|Description
 node | Object\|null | if it is null, the method will sort the top level nodes.
 recursive | Boolean |
 fnCompare | Function(node1, node2) | optional. <br>it is the function that compares two nodes, and it must return an integer. <br> return value meaning: <br> &nbsp;&nbsp;<0, node1 will come first. <br>&nbsp;&nbsp; >0, node2 will come first. <br> &nbsp;&nbsp;=0, the two node's positions will be left unchanged. <br> if it is not supplied, the method will sort the nodes by their titles.
+
+# FAQ
+
+# how to set attributes for all the nodes?
+use prop 'defaultAttrs'.
+example:
+```html
+<TWTree :tree="tree" :defaultAttrs="{style:{titleMaxWidth: '3em'}}"></TWTree>
+```
+attribute 'style.titleMaxWidth' of all nodes is set to '3em'.
+
+# how to set attributes for all the nodes, except specified ones?
+priority:  attributes of a node > defaultAttrs
+in the following example, all the nodes' attribute 'style.titleMaxWidth' is '3em', except that the one, whose id is 5, is assigned with '5em' for its attribute 'style.titleMaxWidth'.
+
+tree:
+```json
+[
+    {
+        id: 1,
+        title: 'ROOT',
+        hasChild: true,
+        children: [
+        {
+            id: 2,
+            title: 'child 1',
+        },
+        {
+            id: 3,
+            title: 'child 2',
+            hasChild: true,
+            children: [
+            {
+                id: 4,
+                title: 'child 2-1'
+            },
+            {
+                id: 5,
+                title: 'child 2-2',
+                style: {
+                    titleMaxWidth: '5em'
+                }
+            },
+            {
+                id: 6,
+                title: 'child 2-3'
+            }
+            ],
+        },
+        {
+            id: 7,
+            title: 'child 3'
+        },
+        {
+            id: 8,
+            title: 'child 4'
+        }
+        ]
+    }
+]
+```
+template:
+```html
+<TWTree :tree="tree" :defaultAttrs="{style:{titleMaxWidth: '3em'}}"></TWTree>
+```
 
 
 # Demo
