@@ -13,8 +13,8 @@
    * [method: search](#search)
    * [method: sort](#sort)
 * FAQ
-   * how to set attributes for all the nodes?
-   * how to set attributes for all the nodes, except specified ones?
+   * [how to set attributes for all the nodes?](#how-to-set-attributes-for-all-the-nodes)
+   * [how to set attributes for all the nodes, except specified ones?](#how-to-set-attributes-for-all-the-nodes-except-specified-ones)
 * [Demo](#demo)
 * [License](#license)
 * [Thanks](#thanks)
@@ -314,19 +314,19 @@ fnCompare | Function(node1, node2) | optional. <br>it is the function that compa
 # FAQ
 
 # how to set attributes for all the nodes?
-use prop 'defaultAttrs'.
-example:
+use prop 'defaultAttrs'.  
+example:  
 ```html
 <TWTree :tree="tree" :defaultAttrs="{style:{titleMaxWidth: '3em'}}"></TWTree>
 ```
 attribute 'style.titleMaxWidth' of all nodes is set to '3em'.
 
 # how to set attributes for all the nodes, except specified ones?
-priority:  attributes of a node > defaultAttrs
-in the following example, all the nodes' attribute 'style.titleMaxWidth' is '3em', except that the one, whose id is 5, is assigned with '5em' for its attribute 'style.titleMaxWidth'.
+priority:  attributes of a node > defaultAttrs  
+in the following example, all the nodes' attribute 'style.titleMaxWidth' is '3em', except that the one, whose id is 5, is assigned with '5em' for its attribute 'style.titleMaxWidth'.  
 
 tree:
-```json
+```javascript
 [
     {
         id: 1,
