@@ -222,6 +222,9 @@ style.switcherMarginRight | String | 0.1em | right margin of the directory node'
 style.iconMarginRight | String | 0.5em | right margin of the node's icon
 style.checkboxMarginRight | String | 0.1em | right margin of the node's checkbox
 style.extraFloatRight | Boolean | false | whether the slot 'extra' float to right 
+style.extraAlwaysVisible | Boolean | false | whether the slot 'extra' is always visible, especially when the user's mouse is not over the node.
+style.titleMaxWidth | String | none | css property 'max-width' for the title element
+style.titleOverflow | String | clip | css property 'text-overflow' for the title element
 __.parent | Object |  |  parent node
 __.path | Object |  | an array of ancestor nodes
 __.depth | Object |  | depth
@@ -234,6 +237,8 @@ __.isDroppable  | Boolean | true | whether the dragged node is is able to be dro
 __.dragOverArea | String | null | which area the mouse is over on the node. alternative values： prev, self, next, null
 __.mousex | String  | 0 | mouse's left position relative to the node element's position
 __.mousey | String  | 0 | mouse's top position relative to the node element's position
+__.titleTip | String |  | the tooltip that will be shown if the mouse is over the title. <br> it is empty usually， except when the title's width exceeds node.style.titleMaxWidth
+__.titleMaxWidth | String | | the title's max width, that is calculated based on node.style.titleMaxWidth
 
 ![some important attributes of __](https://tinywisp.github.io/twtree/node-internal-attributes.png)
 
