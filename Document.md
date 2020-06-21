@@ -12,6 +12,7 @@
    * [method: move](#move)
    * [method: search](#search)
    * [method: sort](#sort)
+   * [prop: node.style.titleMaxWidth](#titleMaxWidth)
 * Q&A
    * [how to set attributes for all the nodes?](#how-to-set-attributes-for-all-the-nodes)
    * [how to set attributes for all the nodes, except specified ones?](#how-to-set-attributes-for-all-the-nodes-except-specified-ones)
@@ -226,7 +227,7 @@ style.iconMarginRight | String | 0.5em | right margin of the node's icon
 style.checkboxMarginRight | String | 0.1em | right margin of the node's checkbox
 style.extraFloatRight | Boolean | false | whether the slot 'extra' float to right 
 style.extraAlwaysVisible | Boolean | false | whether the slot 'extra' is always visible, especially when the user's mouse is not over the node.
-style.titleMaxWidth | String | none | css property 'max-width' for the title element
+style.titleMaxWidth | String | none | set max width for the title element. [detail](#titleMaxWidth)
 style.titleOverflow | String | clip | css property 'text-overflow' for the title element
 __.parent | Object |  |  parent node
 __.path | Object |  | an array of ancestor nodes
@@ -310,6 +311,12 @@ Name|Type|Description
 node | Object\|null | if it is null, the method will sort the top level nodes.
 recursive | Boolean |
 fnCompare | Function(node1, node2) | optional. <br>it is the function that compares two nodes, and it must return an integer. <br> return value meaning: <br> &nbsp;&nbsp;<0, node1 will come first. <br>&nbsp;&nbsp; >0, node2 will come first. <br> &nbsp;&nbsp;=0, the two node's positions will be left unchanged. <br> if it is not supplied, the method will sort the nodes by their titles.
+
+# titleMaxWidth
+set max width for the title element. there are two kinds of values that can be assigned to this property.  
+1. if titleMaxWidth is non-negative, such as "3px", "2em", "20%" and so on, it's the same as css property 'max-width'. 
+1. if titleMaxWidth is negative, such as "-3px", "-2em", "-20%" and so on, it specifies the distance between the boundary , which the title element cannot exceed, and the right edge of the tree container.
+
 
 # FAQ
 
