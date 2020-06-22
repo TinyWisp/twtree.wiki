@@ -14,8 +14,8 @@
    * [method: sort](#sort)
    * [prop: node.style.titleMaxWidth](#titleMaxWidth)
 * Q&A
-   * [how to set attributes for all the nodes?](#how-to-set-attributes-for-all-the-nodes)
-   * [how to set attributes for all the nodes, except specified ones?](#how-to-set-attributes-for-all-the-nodes-except-specified-ones)
+   * [how to set props for all the nodes?](#how-to-set-props-for-all-the-nodes)
+   * [how to set props for all the nodes, except specified ones?](#how-to-set-props-for-all-the-nodes-except-specified-ones)
 * [Demo](#demo)
 * [License](#license)
 * [Thanks](#thanks)
@@ -139,7 +139,7 @@ Event | Description
 ---|---
 rename (node, node.title, title) | emitted when a node's title is changed
 edit (node) | emitted when a node's title is switched to edit mode
-quitEdit (node) | emmited when a node's title quits edit mode
+quitEdit (node) | emitted when a node's title quits edit mode
 focus (node, event) | emitted when focus is given to an input box
 blur (node, event) | emitted when an input box lose its focus
 input (node, event) | emitted when an input box is inputted
@@ -320,17 +320,17 @@ set max width for the title element. there are two kinds of values that can be a
 
 # FAQ
 
-# how to set attributes for all the nodes?
+# how to set props for all the nodes?
 use prop 'defaultAttrs'.  
 example:  
 ```html
 <TWTree :tree="tree" :defaultAttrs="{style:{titleMaxWidth: '3em'}}"></TWTree>
 ```
-attribute 'style.titleMaxWidth' of all nodes is set to '3em'.
+prop 'style.titleMaxWidth' of all nodes is set to '3em'.
 
-# how to set attributes for all the nodes, except specified ones?
-priority:  attributes of a node > defaultAttrs  
-in the following example, all the nodes' attribute 'style.titleMaxWidth' is '3em', except that the one, whose id is 5, is assigned with '5em' for its attribute 'style.titleMaxWidth'.  
+# how to set props for all the nodes, except specified ones?
+priority:  props of a node > defaultAttrs  
+in the following example, all the nodes' prop 'style.titleMaxWidth' is '3em', except that the one, whose id is 5, has the prop 'style.titleMaxWidth' which is assigned '5em'.  
 
 tree:
 ```javascript
@@ -399,7 +399,7 @@ demo | code
  [search](https://tinywisp.github.io/twtree/#/example/search) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/SearchExample.vue)
  [multiple select](https://tinywisp.github.io/twtree/#/example/multi-select) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/MultiSelectExample.vue)
  [sort](https://tinywisp.github.io/twtree/#/example/sort) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/SortExample.vue)
- [no root](https://tinywisp.github.io/twtree/#/example/no-root) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/NoRootExample.vue)
+ [no root node](https://tinywisp.github.io/twtree/#/example/no-root) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/NoRootExample.vue)
  [custom appearance](https://tinywisp.github.io/twtree/#/example/custom-appearance) | [code](https://github.com/TinyWisp/twtree/blob/master/src/views/CustomAppearanceExample.vue)
 
 # License
