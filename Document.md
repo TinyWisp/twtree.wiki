@@ -330,7 +330,7 @@ prop 'style.titleMaxWidth' of all nodes is set to '3em'.
 
 # how to set props for all the nodes, except specified ones?
 priority:  props of a node > defaultAttrs  
-in the following example, all the nodes' prop 'style.titleMaxWidth' is '3em', except the one, whose id is 5 and has the prop 'style.titleMaxWidth' assigned to '5em'.  
+in the following example, all the nodes' prop 'style.titleMaxWidth' is '3em', except the one, whose id is 5 and has the prop 'style.titleMaxWidth' assigned '5em'.  
 
 tree:
 ```javascript
