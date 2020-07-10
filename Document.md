@@ -168,7 +168,7 @@ Method | Description
 traverse(fnDoSomething) | traverse all nodes. fnDoSomething(node)
 getNode(id) | get a node by its id
 getNestedTree | return a nested tree
-getFlatTree | return an array that inclues all the nodes
+getFlatTree | return a flat tree, which is an array that inclues all the nodes
 getSelected() | return an array of nodes that are selected
 getSelectedOne() | return the first one if multiple nodes are selected
 setAttr(node, key, val) <br> setAttr(node, key, subKey, val) | set an attribute of a node
@@ -230,10 +230,10 @@ style.extraAlwaysVisible | Boolean | false | whether the slot 'extra' is always 
 style.titleMaxWidth | String | none | set max width for the title element. [detail](#titleMaxWidth)
 style.titleOverflow | String | clip | css property 'text-overflow' for the title element
 __.parent | Object |  |  parent node
-__.path | Object |  | an array of ancestor nodes
-__.depth | Object |  | depth
-__.pos | Object |  | position
-__.gpos | Object |  | global position
+__.path | Array |  | an array of ancestor nodes
+__.depth | Number |  | depth
+__.pos | Number |  | position
+__.gpos | Number |  | global position
 __.isVisible | Boolean | | whether is visible
 __.isEditing | Boolean | false | whether the user is editing the title
 __.isSearchResult | Boolean | false | whether the node matches the keyword
