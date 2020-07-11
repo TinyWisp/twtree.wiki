@@ -232,7 +232,7 @@ style.titleOverflow | String | clip | css property 'text-overflow' for the title
 __.parent | Object |  |  parent node
 __.path | Array |  | an array of ancestor nodes
 __.depth | Number |  | depth
-__.pos | Number |  | position
+__.pos | Number |  | position in its sibling nodes
 __.gpos | Number |  | global position
 __.isVisible | Boolean | | whether is visible
 __.isEditing | Boolean | false | whether the user is editing the title
