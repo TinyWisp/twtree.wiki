@@ -139,7 +139,7 @@ Event | Description
 ---|---
 rename (node, node.title, title) | emitted when a node's title is changed
 edit (node) | emitted when a node's title is switched to edit mode
-quitEdit (node) | emitted when a node's title quits edit mode
+quitedit (node) | emitted when a node's title quits edit mode
 focus (node, event) | emitted when focus is given to an input box
 blur (node, event) | emitted when an input box lose its focus
 input (node, event) | emitted when an input box is inputted
@@ -148,18 +148,30 @@ keyup (node, event) | emitted when the user releases a key in an input box
 keypress (node, event) | emitted when the user presses a key in an input box
 deselect (node) | emitted when a node is deselected
 select (node) | emitted when a node is selected
+expand (node) | emitted when a directory node is expanded
+collapsed (node) | emitted when a directory node is collapsed
 click (node) | emitted when the user clicks on a node
 create (node) | emitted when a node is added
 remove (node) | emitted when a node is removed
 move (node, fromParent, fromPos, toParent, toPos) | emitted when the user moves a node to another place
-checkboxStateChange (node, oldState, state) | emitted when a node's checkbox state is changed
+checkboxstatechange (node, oldState, state) | emitted when a node's checkbox state is changed
 check (node) | emitted when the user check a node's checkbox
 uncheck (node) | emitted when the user uncheck a node's checkbox
-dragStart (dragAndDrop) | emitted when the user starts dragging a node
-dragOver (dragAndDrop) | emmited when a node is being dragged over a node
-dragEnter (dragAndDrop) | emmited when a dragged node enters a node
-dragLeave (dragAndDrop) | emmited when a dragged node leaves a node
-dragEnd (dragAndDrop) | emmited when a drag operation ends
+dragstart (dragAndDrop) | emitted when the user starts dragging a node
+dragover (dragAndDrop) | emmited when a node is being dragged over a node
+dragenter (dragAndDrop) | emmited when a dragged node enters a node
+dragleave (dragAndDrop) | emmited when a dragged node leaves a node
+dragend (dragAndDrop) | emmited when a drag operation ends
+
+in version 2.0.0, some envet names changed
+dragStart -> dragstart  
+dragOver -> dragover  
+dragEnter -> dragenter  
+dragLeave -> dragleave  
+dragEnd -> dragend  
+quitEdit -> quitedit  
+checkboxStateChange -> checkboxstatechange  
+
 
 # TWTree methods
 
@@ -234,6 +246,7 @@ __.path | Array |  | an array of ancestor nodes
 __.depth | Number |  | depth
 __.pos | Number |  | position in its sibling nodes
 __.gpos | Number |  | global position
+__.dpos | Number |  | position in the displaying nodes. <br> if a directory node collapsed, all its child nodes' prop __.dpos are -1
 __.isVisible | Boolean | | whether is visible
 __.isEditing | Boolean | false | whether the user is editing the title
 __.isSearchResult | Boolean | false | whether the node matches the keyword
