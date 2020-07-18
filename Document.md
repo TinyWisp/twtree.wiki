@@ -163,7 +163,7 @@ dragenter (dragAndDrop) | emmited when a dragged node enters a node
 dragleave (dragAndDrop) | emmited when a dragged node leaves a node
 dragend (dragAndDrop) | emmited when a drag operation ends
 
-in version 2.0.0, some envet names changed
+in version 2.0.0, some envet names changed  
 dragStart -> dragstart  
 dragOver -> dragover  
 dragEnter -> dragenter  
