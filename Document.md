@@ -177,6 +177,7 @@ checkboxStateChange -> checkboxstatechange
 
 Method | Description
 ---|---
+reload | reload the component's prop 'tree'. <br>if the prop 'tree' is mutated, you can use this method to update the component. <br> however, instead of mutating the prop 'tree' directly, methods such as create, remove, move and setTitle are recommended.
 traverse(fnDoSomething) | traverse all nodes. fnDoSomething(node)
 getNode(id) | get a node by its id
 getNestedTree | return a nested tree
