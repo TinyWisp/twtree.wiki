@@ -132,6 +132,7 @@ fnBeforeSelect | Function(node) | null | returning false will cancel the action
 fnBeforeExpand | Function(node) | null | returning false will cancel the action
 fnBeforeCollpase | Function(node) | null | returning false will cancel the action
 fnBeforeContextMenu | Function(node) | null | returning false will cancel the action
+fnAfterCalculate | Function(node) | null | a callback function, called when the component has finished calculating a node's props, can be used to calculate props of the node manually.
 
 # TWTree events
 
