@@ -1,21 +1,21 @@
 * [Features](#features)
 * [Getting Started](#getting-started)
 * API
-   * [props](#twtree-props)
+   * [properties](#twtree-properties)
    * [events](#twtree-events)
    * [methods](#twtree-methods)
-   * [node props](#twtree-node-props)
-   * [dragAndDrop props](#twtree-draganddrop-props)
+   * [node properties](#twtree-node-properties)
+   * [dragAndDrop properties](#twtree-draganddrop-properties)
    * [slots](#twtree-slots)
 * Detail
    * [method: create](#create)
    * [method: move](#move)
    * [method: search](#search)
    * [method: sort](#sort)
-   * [prop: node.style.titleMaxWidth](#titleMaxWidth)
+   * [property: node.style.titleMaxWidth](#titleMaxWidth)
 * Q&A
-   * [how to set props for all the nodes?](#how-to-set-props-for-all-the-nodes)
-   * [how to set props for all the nodes, except specified ones?](#how-to-set-props-for-all-the-nodes-except-specified-ones)
+   * [how to set properties for all the nodes?](#how-to-set-properties-for-all-the-nodes)
+   * [how to set properties for all the nodes, except specified ones?](#how-to-set-properties-for-all-the-nodes-except-specified-ones)
 * [Demo](#demo)
 * [License](#license)
 * [Thanks](#thanks)
@@ -112,7 +112,7 @@ export default {
 
  ```
 
-# TWTree props
+# TWTree properties
 
 Property | Type | Default | Description
 ---|---|---|---
@@ -132,7 +132,7 @@ fnBeforeSelect | Function(node) | null | returning false will cancel the action
 fnBeforeExpand | Function(node) | null | returning false will cancel the action
 fnBeforeCollpase | Function(node) | null | returning false will cancel the action
 fnBeforeContextMenu | Function(node) | null | returning false will cancel the action
-fnAfterCalculate | Function(node) | null | a callback function, called when the component has finished calculating a node's props, can be used to calculate props of the node manually.
+fnAfterCalculate | Function(node) | null | a callback function, called when the component has finished calculating a node's properties, can be used to calculate properties of the node manually.
 
 # TWTree events
 
@@ -178,7 +178,7 @@ checkboxStateChange -> checkboxstatechange
 
 Method | Description
 ---|---
-reload() | reload the component's prop 'tree'. <br>if the prop 'tree' is mutated, you can use this method to update the component. <br> however, instead of mutating the prop 'tree', methods such as create, remove, move and setTitle are recommended.
+reload() | reload the component's tree property. <br>if the tree property is mutated, you can use this method to update the component. <br> however, instead of mutating the tree property, methods such as create, remove, move and setTitle are recommended.
 traverse(fnDoSomething) | traverse all nodes. fnDoSomething(node)
 getNode(id) | get a node by its id
 getNestedTree | return a nested tree
@@ -215,7 +215,7 @@ getChecked() | get the checked nodes
 getUndetermined() | get the undetermined nodes
 getUnchecked() | get the unchecked nodes
 
-# TWTree node props
+# TWTree node properties
 
 __.xxx, which are very useful sometimes, are generated and maintained by the component automatically, and you should avoid mutating them manually. 
 
@@ -242,7 +242,7 @@ style.checkboxMarginRight | String | 0.1em | right margin of the node's checkbox
 style.extraFloatRight | Boolean | false | whether the slot 'extra' float to right 
 style.extraAlwaysVisible | Boolean | false | whether the slot 'extra' is always visible, especially when the user's mouse is not over the node.
 style.titleMaxWidth | String | none | set max width for the title element. [detail](#titleMaxWidth)
-style.titleOverflow | String | clip | css property 'text-overflow' for the title element
+style.titleOverflow | String | clip | css text-overflow property for the title element
 style.showIcon | Boolean | true | show the node's icon
 style.showSwitcher | Boolean | true | show the directory expander/collapser
 __.parent | Object |  |  parent node
@@ -250,7 +250,7 @@ __.path | Array |  | an array of ancestor nodes
 __.depth | Number |  | depth
 __.pos | Number |  | position in its sibling nodes
 __.gpos | Number |  | global position
-__.dpos | Number |  | position in the displaying nodes. <br> if a directory node collapsed, all its child nodes' prop __.dpos are -1
+__.dpos | Number |  | position in the displaying nodes. <br> if a directory node collapsed, all its child nodes' property __.dpos are -1
 __.isVisible | Boolean | | whether is visible
 __.isEditing | Boolean | false | whether the user is editing the title
 __.isSearchResult | Boolean | false | whether the node matches the keyword
@@ -263,7 +263,7 @@ __.titleMaxWidth | String | | the title's max width, that is calculated based on
 
 ![some important attributes of __](https://tinywisp.github.io/twtree/node-internal-attributes.png)
 
-# TWTree dragAndDrop props
+# TWTree dragAndDrop properties
 
 Property | Type | Description
 ---|---|---
@@ -331,23 +331,23 @@ fnCompare | Function(node1, node2) | optional. <br>it is the function that compa
 
 # titleMaxWidth
 set max width for the title element. there are two kinds of values that can be assigned to this property.  
-1. if titleMaxWidth is non-negative, such as "3px", "2em", "20%" and so on, it's the same as css property 'max-width'. 
+1. if titleMaxWidth is non-negative, such as "3px", "2em", "20%" and so on, it's the same as css max-width property. 
 1. if titleMaxWidth is negative, such as "-3px", "-2em", "-20%" and so on, it specifies the distance between the boundary , which the title element cannot exceed, and the right edge of the tree container.
 
 
 # FAQ
 
-# how to set props for all the nodes?
-use prop 'defaultAttrs'.  
+# how to set properties for all the nodes?
+use the defaultAttrs property.
 example:  
 ```html
 <TWTree :tree="tree" :defaultAttrs="{style:{titleMaxWidth: '3em'}}"></TWTree>
 ```
-prop 'style.titleMaxWidth' of all nodes is set to '3em'.
+the style.titleMaxWidth property of all nodes is set to '3em'.
 
-# how to set props for all the nodes, except specified ones?
-priority:  props of a node > defaultAttrs  
-in the following example, all the nodes' prop 'style.titleMaxWidth' is '3em', except the one, whose id is 5 and has the prop 'style.titleMaxWidth' assigned '5em'.  
+# how to set properties for all the nodes, except specified ones?
+priority:  properties of a node > defaultAttrs  
+in the following example, all the nodes' style.titleMaxWidth property is '3em', except the one, whose id is 5 and has the style.titleMaxWidth property assigned '5em'.  
 
 tree:
 ```javascript
