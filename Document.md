@@ -119,6 +119,7 @@ Property | Type | Default | Description
 tree | Array | [] | an array of nestable nodes which forms the tree
 defaultAttrs | Object | {} | default attributes of all nodes
 checkboxLinkage| Boolean | true | affect its parent and child nodes when user check/uncheck a node's checkbox
+autoReload | Boolean | true | watch the tree property and reload automatically when it is mutated
 dragImageOffsetX | String | 20px | the image's horizontal position relative to the mouse pointer while the user is dragging a node
 dragImageOffsetY | String | 10px | the image's vertical position relative to the mouse pointer while the user is dragging a node
 animationDuration | String | 0.5s | how long the animation should take. when set to 0, the animations will be disabled
