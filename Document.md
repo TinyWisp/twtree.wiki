@@ -125,7 +125,8 @@ dragImageOffsetY | String | 10px | the image's vertical position relative to the
 animationDuration | String | 0.5s | how long the animation should take. when set to 0, the animations will be disabled
 multiSelect | Boolean | false | specifies whether the user is able to select multiple nodes
 fnLoadData | Function(node) | null | a callback function for loading data. return an array of nodes or a promise which will resolve to an array of nodes
-fnIsDroppable | Function(dragAndOver) | null | a callback function used to check if it is allowed to drop the dragged node presently
+pressEnterToBlur | Boolean | true | whether to remove focus from the input box when the user pressed the enter key .
+fnIsDroppable | Function(dragAndDrop) | null | a callback function used to check if it is allowed to drop the dragged node presently
 fnBeforeDrag | Function(node) | null | returning false will cancel the action
 fnBeforeCheck | Function(node) | null | returning false will cancel the action
 fnBeforeUncheck | Function(node) | null | returning false will cancel the action
@@ -133,6 +134,7 @@ fnBeforeSelect | Function(node) | null | returning false will cancel the action
 fnBeforeExpand | Function(node) | null | returning false will cancel the action
 fnBeforeCollpase | Function(node) | null | returning false will cancel the action
 fnBeforeContextMenu | Function(node) | null | returning false will cancel the action
+fnBeforeDrop | Function(dragAndDrop) | null | returning false will cancel the action
 fnAfterCalculate | Function(node) | null | a callback function, called when the component has finished calculating a node's properties, can be used to calculate properties of the node manually.
 
 # TWTree events
@@ -193,11 +195,13 @@ edit(node) | make a node's title editable
 quitEdit(node) | make a node's title not editable
 getTitleElement(node) | get a node's title element
 focus(node) | give focus to a node's input box if its title is being editted
-getNewTitle(node) | get the new title of a node when it's being editted
+blur(node) | remove focus from a node's input box if its title is being editted
+getNewTitle(node) | get the new title of a node when it's being editted. <br> deprecated! <br> as of 2.13.0, the node.title property is bound to the node's input box when it is being editted.
 deselect(node) | deselect a node
 select(node) | select a node
 hideContextMenuOnDisplay() | hide the contextmenu
 create(node, parentNode, pos) <br> create(node, parentNode) | add a child node to the parentNode [detail](#create)
+createAndEdit(node, parentNode, pos) <br> createAndEdit(node, parentNode) | add a child node to the parentNode and edit it [detail](#create)
 remove(node) | remove a node
 move(node, toParent, toPos) <br> move(node, toParent) | move a node to a new place [detail](#move)
 search(keyword, fnMatch) <br> search(keywrod) | search all the nodes and return the nodes that match the keyword [detail](#search)
