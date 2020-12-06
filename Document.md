@@ -13,6 +13,7 @@
    * [method: search](#search)
    * [method: sort](#sort)
    * [property: node.style.titleMaxWidth](#titleMaxWidth)
+   * [property: treeId](#treeId)
 * Q&A
    * [how to set properties for all the nodes?](#how-to-set-properties-for-all-the-nodes)
    * [how to set properties for all the nodes, except specified ones?](#how-to-set-properties-for-all-the-nodes-except-specified-ones)
