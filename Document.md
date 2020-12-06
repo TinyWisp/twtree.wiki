@@ -122,6 +122,10 @@ checkboxLinkage| Boolean | true | affect its parent and child nodes when user ch
 autoReload | Boolean | true | watch the tree property and reload automatically when it is mutated
 dragImageOffsetX | String | 20px | the image's horizontal position relative to the mouse pointer while the user is dragging a node
 dragImageOffsetY | String | 10px | the image's vertical position relative to the mouse pointer while the user is dragging a node
+enableDragNodeOut | Boolean | false | whether it is able to drag a node out of the tree
+enableDropExternalElement | Boolean | false | whether it is able to drop an outside element on the tree
+dropToMove | Boolean | true | whether it is a move operation when a node is being dragged over the tree
+treeId | String |  | when there are drag and drop operations between multiple trees, this property can be used to identify the dragged node. [detail](#treeId)
 animationDuration | String | 0.5s | how long the animation should take. when set to 0, the animations will be disabled
 multiSelect | Boolean | false | specifies whether the user is able to select multiple nodes
 pressEnterToBlur | Boolean | true | whether to remove focus from the input box when the user pressed the enter key .
@@ -272,6 +276,7 @@ __.titleMaxWidth | String | | the title's max width, that is calculated based on
 
 Property | Type | Description
 ---|---|---
+status | Number | 0: there is no drag and drop operation currently. <br> 1:  a node is being dragged outside the tree. <br> 3: a node is being dragged over the tree. <br> 3: an external element is being dragged over the tree.
 dragNode | Object | the dragged node
 overNode | Object | the node that mouse is over
 overArea | String | which area the mouse is over on the node. alternative values： prev, self, next, null
@@ -285,6 +290,7 @@ switcher|node|
 icon|node|
 checkbox|node|
 title|node|
+input|node| the input box
 extra|node| extra content. can be used to show buttons
 contextmenu|node|
 drag-image|dnd| |
@@ -338,6 +344,24 @@ fnCompare | Function(node1, node2) | optional. <br>it is the function that compa
 set max width for the title element. there are two kinds of values that can be assigned to this property.  
 1. if titleMaxWidth is non-negative, such as "3px", "2em", "20%" and so on, it's the same as css max-width property. 
 1. if titleMaxWidth is negative, such as "-3px", "-2em", "-20%" and so on, it specifies the distance between the boundary , which the title element cannot exceed, and the right edge of the tree container.
+
+# treeId
+when there are drag and drop operations between multiple trees, this property can be used to identify the dragged node.  
+when a drag and drop operation begins, the twtree component will execute the below code: 
+```
+event.dataTransfer.setData('twtree', data)
+```
+the data parameter is a json string like below:  
+```json
+{
+  "treeId": "xxxxxx",
+  "nodeId": "xxxxxx"
+}
+```
+listen to the dragover/drop events, and then you can get the treeId and find out where the dragged node is from. 
+```
+event.dataTransfer.getData('twtree')
+``` 
 
 
 # FAQ
