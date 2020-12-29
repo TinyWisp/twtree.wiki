@@ -213,6 +213,7 @@ search(keyword, fnMatch) <br> search(keywrod) | search all the nodes and return 
 sort(node, recursive, fnCompare) <br> sort(node, recursive) | sort a node's children [detail](#sort)
 clearSearchResult() | clear all the search results
 expand(node) | expand a node
+expandAncestors(node) | expand a node's ancestors
 collapse(node) | collapse a node
 toggleDirectoryState(node) | expand or collapse a directory node according its state
 getNodeElement() | get the element of a node
