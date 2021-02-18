@@ -1,5 +1,6 @@
 * [Features](#features)
 * [Getting Started](#getting-started)
+* [vue 3](#vue3)
 * API
    * [properties](#twtree-properties)
    * [events](#twtree-events)
@@ -112,6 +113,9 @@ export default {
 </style>
 
  ```
+
+# vue3
+[click here](https://github.com/TinyWisp/vue-tree) for vue3 support
 
 # TWTree properties
 
