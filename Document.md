@@ -145,6 +145,7 @@ fnBeforeCollpase | Function(node) | null | returning false will cancel the actio
 fnBeforeContextMenu | Function(node) | null | returning false will cancel the action
 fnBeforeDrop | Function(dragAndDrop) | null | returning false will cancel the action
 fnAfterCalculate | Function(node) | null | a callback function, called when the component has finished calculating a node's properties, can be used to calculate properties of the node manually.
+fnCustomClasses | Function(node) | null | returning an array of class names will add one or more classes to the node.
 
 # TWTree events
 
