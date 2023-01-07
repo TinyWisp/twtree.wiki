@@ -283,7 +283,7 @@ __.titleMaxWidth | String | | the title's max width, that is calculated based on
 
 Property | Type | Description
 ---|---|---
-status | Number | 0: there is no drag and drop operation currently. <br> 1:  a node is being dragged outside the tree. <br> 3: a node is being dragged over the tree. <br> 3: an external element is being dragged over the tree.
+status | Number | 0: there is no drag and drop operation currently. <br> 1:  a node is being dragged outside the tree. <br> 2: a node is being dragged over the tree. <br> 3: an external element is being dragged over the tree.
 dragNode | Object | the dragged node
 overNode | Object | the node that mouse is over
 overArea | String | which area the mouse is over on the node. alternative values： prev, self, next, null
