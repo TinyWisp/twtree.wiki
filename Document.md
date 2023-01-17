@@ -129,6 +129,7 @@ dragImageOffsetX | String | 20px | the image's horizontal position relative to t
 dragImageOffsetY | String | 10px | the image's vertical position relative to the mouse pointer while the user is dragging a node
 enableDragNodeOut | Boolean | false | whether it is able to drag a node out of the tree
 enableDropExternalElement | Boolean | false | whether it is able to drop an outside element on the tree
+enableTouchSupport | Boolean | false | weather it is able to do drag and drop on touch devices
 dropToMove | Boolean | true | whether it is a move operation when a node is being dragged over the tree
 treeId | String |  | when there are drag and drop operations between multiple trees, this property can be used to identify the dragged node. [detail](#treeId)
 animationDuration | String | 0.5s | how long the animation should take. when set to 0, the animations will be disabled
@@ -172,10 +173,12 @@ checkboxstatechange (node, oldState, state) | emitted when a node's checkbox sta
 check (node) | emitted when the user check a node's checkbox
 uncheck (node) | emitted when the user uncheck a node's checkbox
 dragstart (dragAndDrop) | emitted when the user starts dragging a node
-dragover (dragAndDrop) | emmited when a node is being dragged over a node
-dragenter (dragAndDrop) | emmited when a dragged node enters a node
-dragleave (dragAndDrop) | emmited when a dragged node leaves a node
+dragover (dragAndDrop) | emmited when an element is being dragged over a node
+dragenter (dragAndDrop, node) | emmited when a dragged element enters a node
+dragleave (dragAndDrop, node) | emmited when a dragged element leaves a node
 dragend (dragAndDrop) | emmited when a drag operation ends
+dragentertree (dragAndDrop) | emmited when a dragged element enters the tree
+dragleavetree (dragAndDrop) | emmited when a dragged element leaves the tree
 
 in version 2.0.0, some envet names changed  
 dragStart -> dragstart  
@@ -230,6 +233,8 @@ toggleCheckbox(node) | check or uncheck a node's checkbox according its state
 getChecked() | get the checked nodes
 getUndetermined() | get the undetermined nodes
 getUnchecked() | get the unchecked nodes
+isTheTouchOperationFromTheTree(event) | check if a touch operation started in the tree
+getDragFrom() | get where the ongoing drag operation started, <br> and return an object likes {treeId: 'leftTree', nodeId: 3} if it did start in a tree
 
 # TWTree node properties
 
@@ -288,6 +293,8 @@ dragNode | Object | the dragged node
 overNode | Object | the node that mouse is over
 overArea | String | which area the mouse is over on the node. alternative values： prev, self, next, null
 isDroppable | Boolean | wether it is droppable
+isTouch | Boolean | wether it is a touch operation
+from | Object | supposing that there are two trees in the page: tree A and tree B, <br> the user drags a node from tree A into tree B, <br>and then the dragAndDrop.from of tree B is an object likes {treeId: 'A', nodeId: 6}, <br> which indicates the source of the node being dragged.
 
 # TWTree slots
 
