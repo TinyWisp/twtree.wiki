@@ -281,6 +281,7 @@ __.mousex | String  | 0 | mouse's left position relative to the node element's p
 __.mousey | String  | 0 | mouse's top position relative to the node element's position
 __.titleTip | String |  | the tooltip that will be shown if the mouse is over the title. <br> it is empty usually， except when the title's width exceeds node.style.titleMaxWidth
 __.titleMaxWidth | String | | the title's max width, that is calculated based on node.style.titleMaxWidth
+__.customClasses | Array | [] | custom css classes added to the node
 
 ![some important attributes of __](https://tinywisp.github.io/twtree/node-internal-attributes.png)
 
